@@ -1,3 +1,37 @@
+# World System Location
+
+The location of a world system is defined through the **Location** property. The `WorldSystemInfo.SetLocation()` function accepts a `WorldSystemLocation` value, which may be set to one of the following:
+
+#### Client
+A client represents the environment in which a player interacts with the game and with other players. It handles audio‑visual output, communicates with the server, and maintains only the portion of the game state relevant to that player.
+
+#### Server
+A server hosts the complete game simulation and serves as the authoritative source of game state. It manages core gameplay logic, computes outcomes, and synchronizes events across all connected players.
+
+#### Both
+
+> [!NOTE]
+> `WorldSystemLocation` enumeration was previously named `ESystemLocation`. Although the former name remains available as an alias, it is deprecated and will be removed in a future release.
+
+> [!NOTE]
+> Legacy systems may still define system location through the **System Location** configuration property, which can be adjusted within a world system’s configuration settings.
+
+---
+
+Recommended World System Placement by Host Mode
+
+| Host Mode                     | Client | Server | Both |
+|------------------------------|:------:|:------:|:----:|
+| Single‑player                | yes    | yes    | yes  |
+| Multiplayer client           | yes    | yes    | no   |
+| Multiplayer listen server    | yes    | yes    | yes  |
+| Multiplayer dedicated server | yes    | no     | yes  |
+
+**Key**  
+- **yes** — the world system should be located in this environment  
+- **no** — the world system should not be located in this environment
+
+
 ## Determining the Location of a World System
 
 A world system should reside on the side—client or server—that is responsible for the tasks it performs. Systems that manage client‑specific processes, such as user interface elements, audio playback, or player input, belong exclusively on the client. Systems that govern server‑level responsibilities, including enemy spawning or the enforcement of game rules and logic, must be placed on the server.
@@ -23,7 +57,7 @@ Controllers are always streamed to their respective owners, giving each client d
 
 ---
 
-## Types of World Controllers
+#### Types of World Controllers
 
 World controllers fall into two categories:
 
@@ -35,5 +69,4 @@ World controllers fall into two categories:
 To designate a world controller as public, set its **Public** property. Controllers are private by default.
 
 Regardless of server type, the server is always aware of all world controllers, whether operating as a listen server (which owns controllers) or as a dedicated server (which does not).
-
 
