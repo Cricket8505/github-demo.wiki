@@ -2,14 +2,13 @@
 
 The location of a world system is defined through the **Location** property. The `WorldSystemInfo.SetLocation()` function accepts a `WorldSystemLocation` value, which may be set to one of the following:
 
-#### Client
-A client represents the environment in which a player interacts with the game and with other players. It handles audio‑visual output, communicates with the server, and maintains only the portion of the game state relevant to that player.
+- Client
+  - A client represents the environment in which a player interacts with the game and with other players. It handles audio‑visual output, communicates with the server, and maintains only the portion of the game state relevant to that player.
 
-#### Server
-A server hosts the complete game simulation and serves as the authoritative source of game state. It manages core gameplay logic, computes outcomes, and synchronizes events across all connected players.
+- Server 
+  - A server hosts the complete game simulation and serves as the authoritative source of game state. It manages core gameplay logic, computes outcomes, and synchronizes events across all connected players.
 
-#### Both
-
+- Both
 > [!NOTE]
 > `WorldSystemLocation` enumeration was previously named `ESystemLocation`. Although the former name remains available as an alias, it is deprecated and will be removed in a future release.
 
@@ -18,7 +17,7 @@ A server hosts the complete game simulation and serves as the authoritative sour
 
 ---
 
-Recommended World System Placement by Host Mode
+**Recommended World System Placement by Host Mode**
 
 | Host Mode                     | Client | Server | Both |
 |------------------------------|:------:|:------:|:----:|
@@ -31,6 +30,7 @@ Recommended World System Placement by Host Mode
 - **yes** — the world system should be located in this environment  
 - **no** — the world system should not be located in this environment
 
+For more information, see [Server hosting modes](docs/SERVERHOSTING.md)
 
 ## Determining the Location of a World System
 
